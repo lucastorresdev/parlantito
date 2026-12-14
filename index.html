@@ -121,7 +121,10 @@ button.boton { border: 0; cursor: pointer; }
 .lista form[data-hecho] .intro-lista { display: none; }
 
 /* ------------------------------------------------ cabecera */
-.cabecera { padding: 22px 0; position: relative; z-index: 2; }
+/* fija arriba: el botón de la lista de espera queda siempre a la vista */
+.cabecera { position: sticky; top: 0; z-index: 20; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+  background: rgba(18,18,17,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+section[id] { scroll-margin-top: 76px; }
 .cabecera .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .marca img.emblema { width: 40px; height: auto; }
