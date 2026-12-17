@@ -782,6 +782,9 @@ listaForm.addEventListener("submit", async e => {
     if (!r.ok || String(respuesta.success) !== "true") throw new Error(r.status);
     listaForm.dataset.hecho = "1";
     listaEstado.textContent = "Listo, ya estás anotado. Te escribimos apenas haya novedades.";
+    // Página de gracias, con el primer nombre para saludarlo
+    const primerNombre = String(f.get("nombre") || "").trim().split(/\s+/)[0];
+    location.href = "/parlantito/gracias/?nombre=" + encodeURIComponent(primerNombre);
   } catch (err) {
     boton.disabled = false;
     listaEstado.className = "estado-lista error";

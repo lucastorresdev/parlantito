@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Listo! Ya estás en la lista · Parlantito</title>
+  <meta name="description" content="Ya estás en la lista de espera de Parlantito. Te escribimos apenas haya parlantes.">
+  <meta name="theme-color" content="#161616">
+  <!-- Que Google no la indexe: es una página solo para los que se anotaron -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/parlantito/assets/favicon.png">
+
+  <!-- Fuentes. Si tu web usa otras, cambiá este link y las tres variables --f-* de abajo. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&family=Special+Elite&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #151515;
+      --panel: #1e1e1d;
+      --line: #34332f;
+      --text: #e8e6e1;
+      --muted: #9c9a93;
+      --yellow: #ffcc1b;
+      --ink: #151515;
+      --f-display: "Bricolage Grotesque", "Gotham", system-ui, sans-serif;
+      --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --f-type: "Special Elite", "Courier New", monospace;
+      --f-mono: "Source Code Pro", ui-monospace, monospace;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg) url("/parlantito/assets/fondo.jpg") repeat;
+      background-size: 640px;
+      background-blend-mode: soft-light;
+      color: var(--text);
+      font-family: var(--f-body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Encabezado, igual que la página principal */
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img.emblema { width: 40px; height: 40px; }
+    .brand img.wordmark { height: 22px; width: auto; }
+    .brand .wordmark-text { font-family: var(--f-display); font-weight: 800; color: var(--yellow); font-size: 22px; letter-spacing: .02em; display: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--f-display); font-weight: 700; font-size: 15px;
+      border-radius: 999px; padding: 14px 24px; text-decoration: none; border: 0; cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--muted); }
+    header .btn { padding: 11px 20px; }
+
+    main { flex: 1; }
+
+    /* Bloque principal */
+    .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+    .check {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); color: var(--ink);
+      display: grid; place-items: center; margin-bottom: 28px;
+      animation: pop .5s cubic-bezier(.2,1.4,.4,1) both;
+    }
+    @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    h1 {
+      font-family: var(--f-display); font-weight: 800;
+      font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.02em;
+      margin: 0 0 22px;
+    }
+    h1 .y { color: var(--yellow); display: block; }
+    .lead { font-size: 19px; color: var(--text); max-width: 34ch; margin: 0 0 32px; }
+
+    .pasos { list-style: none; margin: 0 0 36px; padding: 0; display: grid; gap: 14px; max-width: 46ch; }
+    .pasos li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+    .pasos .n {
+      font-family: var(--f-mono); font-weight: 700; font-size: 14px; color: var(--yellow);
+      border: 1px solid var(--line); border-radius: 10px; height: 36px; display: grid; place-items: center;
+    }
+    .pasos strong { display: block; font-weight: 600; }
+    .pasos span.d { color: var(--muted); font-size: 15px; }
+
+    .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Video */
+    .video-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; position: sticky; top: 24px;
+    }
+    .etiqueta { font-family: var(--f-mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    .video-card h2 { font-family: var(--f-display); font-weight: 700; font-size: 24px; line-height: 1.15; margin: 0 0 16px; }
+    .video-marco {
+      position: relative; width: 100%; border-radius: 12px; overflow: hidden; background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .video-marco.vertical { aspect-ratio: 9 / 16; max-width: 340px; margin: 0 auto; }
+    .video-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-hueco {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
+      border: 2px dashed #3a3a3a; border-radius: 12px; color: var(--muted); font-family: var(--f-type); font-size: 16px;
+    }
+    .video-pie { font-family: var(--f-type); color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+
+    /* Si no hay video, la tarjeta muestra una frase de Lucas en vez del video */
+    .sin-video .video-marco { display: none; }
+    .firma { display: none; }
+    .sin-video .firma { display: block; }
+    .firma p { font-family: var(--f-type); font-size: 18px; line-height: 1.55; margin: 0 0 14px; color: var(--text); }
+    .firma .quien { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+
+    /* Banda amarilla para compartir */
+    .compartir {
+      margin: 40px 0 72px; background: var(--yellow); color: var(--ink); border-radius: var(--radius);
+      padding: 40px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    .compartir h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.05; margin: 0 0 8px; letter-spacing: -.01em; }
+    .compartir p { margin: 0; max-width: 46ch; }
+    .btn-negro { background: var(--ink); color: var(--yellow); }
+
+    /* Pie, igual que la página principal */
+    footer { border-top: 1px solid var(--line); padding: 36px 0 40px; }
+    footer .fila { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid #1d1d1d; margin-bottom: 24px; }
+    footer blockquote { margin: 0; max-width: 520px; text-align: right; font-family: var(--f-type); color: var(--muted); font-size: 15px; line-height: 1.6; }
+    footer blockquote cite { display: block; font-style: normal; margin-top: 6px; font-size: 14px; }
+    footer .legal { color: var(--muted); font-size: 14px; margin: 0; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 36px; }
+      .video-card { position: static; }
+      .compartir { padding: 28px; }
+      footer blockquote { text-align: left; }
+      .brand img.wordmark { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .check { animation: none; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/parlantito/" aria-label="Turing Tech, inicio">
+        <img class="emblema" src="/parlantito/assets/emblema.png" alt="" width="40" height="40">
+        <img class="wordmark" src="/parlantito/assets/wordmark.png" alt="Turing Tech"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+        <span class="wordmark-text">TURING TECH</span>
+      </a>
+      <a class="btn btn-ghost" href="/parlantito/">Volver a Parlantito</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <div class="check" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h1><span id="saludo">¡Listo!</span><span class="y">Ya estás en la lista.</span></h1>
+          <p class="lead">Te anotamos en la lista de espera de Parlantito. Apenas haya parlantes, te escribimos al mail que nos dejaste.</p>
+
+          <ol class="pasos">
+            <!-- Cuando ande el mail automático (Worker + Resend), agregá este paso primero y renumerá:
+            <li><span class="n">01</span><div><strong>Te llega un mail de confirmación.</strong><span class="d">Si no lo ves en unos minutos, fijate en Promociones o en Spam.</span></div></li>
+            -->
+            <li><span class="n">01</span><div><strong>Te escribimos cuando haya parlantes.</strong><span class="d">Vas a ser de los primeros en enterarte.</span></div></li>
+            <li><span class="n">02</span><div><strong>No te mandamos publicidad.</strong><span class="d">Usamos tus datos solo para avisarte cuando haya parlantes.</span></div></li>
+          </ol>
+
+          <div class="acciones">
+            <a class="btn btn-yellow" href="/parlantito/">Volver a la página</a>
+          </div>
+        </div>
+
+        <aside class="video-card" id="videoCard" aria-labelledby="videoTitulo">
+          <p class="etiqueta">Quién está detrás</p>
+          <h2 id="videoTitulo">Hola, soy Lucas.</h2>
+          <div class="video-marco" id="videoMarco"></div>
+          <p class="video-pie" id="videoPie">Un minuto para que sepas quién hace Parlantito y por qué.</p>
+          <div class="firma">
+            <p>"Hice Parlantito para que en el mostrador no tengas que confiar en la pantalla del cliente. Gracias por anotarte: sos de los primeros en sumarse."</p>
+            <span class="quien">Lucas · Turing Tech</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="compartir">
+        <div>
+          <h2>¿Conocés a alguien que cobre con transferencias?</h2>
+          <p>Pasale la página. Seguro le sirve a algún kiosco, almacén o verdulería que conozcas.</p>
+        </div>
+        <a class="btn btn-negro" id="btnCompartir" href="https://wa.me/?text=Mir%C3%A1%20esto%3A%20un%20parlante%20que%20te%20avisa%20en%20voz%20alta%20cada%20transferencia%20de%20Mercado%20Pago.%20https%3A%2F%2Fturingtech.com.ar%2Fparlantito%2F" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="fila">
+        <a class="brand" href="/parlantito/" aria-label="Turing Tech, inicio">
+          <img class="emblema" src="/parlantito/assets/emblema.png" alt="" width="40" height="40">
+          <img class="wordmark" src="/parlantito/assets/wordmark.png" alt="Turing Tech"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="wordmark-text">TURING TECH</span>
+        </a>
+        <blockquote>"Un hombre provisto de papel, lápiz y goma, y sujeto a estricta disciplina, es en efecto una máquina universal."<cite>Alan Turing</cite></blockquote>
+      </div>
+      <p class="legal">Mercado Pago es una marca de sus respectivos titulares. Este producto no es de Mercado Pago ni está asociado a esa empresa. © 2026 Turing Tech.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== CONFIGURACIÓN =====
+       VIDEO_ID: el código del video de YouTube. Si el link es
+       https://youtu.be/AbC123xyz  o  https://www.youtube.com/shorts/AbC123xyz,
+       el código es AbC123xyz. Mientras esté vacío, la tarjeta muestra tu frase en vez del video.
+       VIDEO_VERTICAL: true si lo grabaste con el celular parado (formato Shorts).
+       MOSTRAR_HUECO: true solo para ver dónde va el video; dejalo en false al subirla. */
+    const VIDEO_ID = "";
+    const VIDEO_VERTICAL = true;
+    const MOSTRAR_HUECO = false;
+
+    // Saludo con el nombre que manda el formulario: /parlantito/gracias/?nombre=Ana
+    (function () {
+      const crudo = new URLSearchParams(location.search).get("nombre") || "";
+      // Solo el primer nombre, solo letras, máximo 30 caracteres
+      const nombre = crudo.trim().split(/\s+/)[0].replace(/[^\p{L}'-]/gu, "").slice(0, 30);
+      if (nombre) {
+        const lindo = nombre.charAt(0).toLocaleUpperCase("es-AR") + nombre.slice(1);
+        document.getElementById("saludo").textContent = "¡Listo, " + lindo + "!";
+        document.title = "¡Listo, " + lindo + "! Ya estás en la lista · Parlantito";
+      }
+    })();
+
+    // Video
+    (function () {
+      const card = document.getElementById("videoCard");
+      const marco = document.getElementById("videoMarco");
+      if (VIDEO_VERTICAL) marco.classList.add("vertical");
+      const id = (VIDEO_ID || "").replace(/[^A-Za-z0-9_-]/g, "");
+      if (id) {
+        const f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&modestbranding=1&playsinline=1";
+        f.title = "Lucas cuenta qué es Parlantito";
+        f.loading = "lazy";
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        f.allowFullscreen = true;
+        marco.appendChild(f);
+      } else if (MOSTRAR_HUECO) {
+        marco.innerHTML = '<div class="video-hueco">Acá va tu video de 30 a 45 segundos.<br>Pegá su código en VIDEO_ID.</div>';
+      } else {
+        card.classList.add("sin-video");
+        document.getElementById("videoPie").style.display = "none";
+      }
+    })();
+
+    // En el celular, usar el menú de compartir del teléfono si existe
+    document.getElementById("btnCompartir").addEventListener("click", function (e) {
+      if (navigator.share) {
+        e.preventDefault();
+        navigator.share({
+          title: "Parlantito",
+          text: "Mirá esto: un parlante que te avisa en voz alta cada transferencia de Mercado Pago.",
+          url: "https://turingtech.com.ar/parlantito/"
+        }).catch(function () {});
+      }
+    });
+  </script>
+</body>
+</html>
